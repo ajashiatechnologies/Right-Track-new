@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="@color/app_bg">
+
+    <!-- Header row: title + map button + AI button (aligned right) -->
+    <LinearLayout
+        android:id="@+id/headerRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="6dp">
+
+        <!-- Titles container (weight occupies remaining space) -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/headerTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:animation="@anim/fade_slide_up"
+                android:paddingBottom="6dp"
+                android:text="Right Track"
+                android:textColor="@color/primary"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/headerSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Find platform &amp; timetable instantly"
+                android:textSize="15sp"
+                android:textColor="@color/textSecondary"
+                android:paddingBottom="4dp"
+                android:animation="@anim/fade_slide_up" />
+        </LinearLayout>
+
+        <!-- Buttons container (keeps map + AI buttons together) -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <!-- Map button -->
+            <ImageButton
+                android:id="@+id/btnOpenStationMap"
+                android:layout_width="58dp"
+                android:layout_height="58dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/rounded_button"
+                android:contentDescription="Open Station Map"
+                android:padding="10dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/map_btn_2" />
+
+            <!-- AI Assistant button -->
+            <ImageButton
+                android:id="@+id/btnAI"
+                android:layout_width="58dp"
+                android:layout_height="58dp"
+                android:background="@drawable/rounded_button"
+                android:contentDescription="AI Assistant"
+                android:padding="12dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_ai" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Row: Source + GIF + Destination (responsive using weights) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingEnd="8dp"
+        android:animation="@anim/fade_slide_up">
+
+        <!-- Source Field (weight) -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/sourceLayout"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1.0"
+            android:layout_marginEnd="12dp"
+            android:hint="Source"
+            app:boxCornerRadiusBottomEnd="24dp"
+            app:boxCornerRadiusBottomStart="24dp"
+            app:boxCornerRadiusTopEnd="24dp"
+            app:boxCornerRadiusTopStart="24dp"
+            app:boxStrokeColor="@color/primary"
+            app:boxStrokeWidth="1dp"
+            app:startIconDrawable="@drawable/ic_train">
+
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/sourceAutoComplete"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:completionThreshold="1"
+                android:imeOptions="actionNext"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:padding="12dp"
+                android:popupElevation="8dp" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Small animated separator / GIF (fixed size) -->
+        <ImageView
+            android:id="@+id/gifAnimation"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginEnd="12dp"
+            android:contentDescription="train_animation_desc"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_arrow" />
+
+        <!-- Destination Field (weight) -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/destinationLayout"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1.0"
+            android:hint="Destination"
+            app:boxCornerRadiusBottomEnd="24dp"
+            app:boxCornerRadiusBottomStart="24dp"
+            app:boxCornerRadiusTopEnd="24dp"
+            app:boxCornerRadiusTopStart="24dp"
+            app:boxStrokeColor="@color/primary"
+            app:boxStrokeWidth="1dp"
+            app:startIconDrawable="@drawable/ic_train">
+
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/destinationAutoComplete"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:completionThreshold="1"
+                android:imeOptions="actionDone"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:padding="12dp"
+                android:popupElevation="8dp" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+    </LinearLayout>
+
+    <!-- Search Button (centered, pop animation) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSearch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:backgroundTint="@color/primary"
+        app:cornerRadius="20dp"
+        app:icon="@drawable/ic_search"
+        app:iconGravity="textStart"
+        app:iconPadding="10dp"
+        android:stateListAnimator="@anim/scale_pop"
+        android:text="Search Trains"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="16sp" />
+
+    <!-- Train Info Card (hidden until we have results) -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/trainInfoCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:padding="16dp"
+        android:visibility="gone"
+        app:cardCornerRadius="22dp"
+        app:cardElevation="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/_3sdp">
+
+            <TextView
+                android:id="@+id/trainName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:animation="@anim/fade_slide_up"
+                android:paddingLeft="@dimen/_3sdp"
+                android:text="Train Name"
+                android:gravity="left"
+                android:textColor="@color/black"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/trainNumber"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:animation="@anim/fade_slide_up"
+                android:padding="@dimen/_3sdp"
+                android:gravity="center"
+                android:text="Train Number"
+                android:textColor="@color/textSecondary"
+                android:textSize="14sp" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- SwipeRefresh + RecyclerView for timetable (takes remaining space) -->
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefresh"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="12dp">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="12dp"
+            android:animation="@anim/fade_slide_up" />
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <!-- Floating mic button for voice queries -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/voiceButton"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_marginTop="12dp"
+        android:layout_gravity="end"
+        android:contentDescription="Ask Train Info"
+        app:srcCompat="@drawable/ic_mic"
+        app:tint="@color/white"
+        app:backgroundTint="@color/primary" />
+
+</LinearLayout>

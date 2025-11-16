@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">192.168.137.201</domain>
+        <domain includeSubdomains="true">192.168.29.238</domain>
+        <domain includeSubdomains="true">192.168.29.191</domain>
+        <domain includeSubdomains="true">192.168.29.162</domain>
+
+    </domain-config>
+</network-security-config>
